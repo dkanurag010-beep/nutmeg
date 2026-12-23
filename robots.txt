@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dkanurag010-beep.github.io/nutmeg/sitemap.xml
