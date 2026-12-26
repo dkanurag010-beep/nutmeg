@@ -813,6 +813,20 @@
 .cat-title{font-size:1.35rem;margin:0 0 1rem;display:flex;align-items:center;gap:.6rem}
 .cat-count{font-size:.8rem;font-weight:400;opacity:.6;border:1px solid currentColor;border-radius:999px;padding:.05rem .5rem}
 </style>
+<style>
+/* --- per-card size selector + copy UPI (added 26 Dec) --- */
+.size-pick{display:flex;align-items:center;gap:.5rem;margin:.6rem 0 .15rem}
+.size-pick>span{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;flex:none}
+.size-pick select{flex:1;min-width:0;appearance:none;-webkit-appearance:none;background-color:rgba(18,16,14,.55);color:var(--bone);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:.5rem 1.5rem .5rem .62rem;font:inherit;font-size:.82rem;line-height:1.15;background-image:linear-gradient(45deg,transparent 50%,rgba(244,239,231,.6) 50%),linear-gradient(135deg,rgba(244,239,231,.6) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
+.size-pick select option{background:#14110e;color:#f4efe7}
+.size-pick select:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+.size-pick.is-needed select{border-color:var(--saffron);box-shadow:0 0 0 3px rgba(255,153,51,.2)}
+.copy-upi{display:inline-flex;align-items:center;gap:.35rem;margin-top:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:var(--bone);border-radius:999px;padding:.34rem .72rem;font:inherit;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;cursor:pointer}
+.copy-upi:hover{background:rgba(255,255,255,.15)}
+.copy-upi[data-copied="true"]{border-color:var(--saffron);color:var(--saffron)}
+.cart__foot .copy-upi{margin:10px auto 0}
+@media (max-width:640px){.size-pick select{font-size:.86rem;padding-top:.55rem;padding-bottom:.55rem}}
+</style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -933,6 +947,7 @@
             <p>Gold CR7 edition of the Superfly 11 Elite, high-cut knit collar and laced, firm-ground studs. Master copy, premium grade A.</p>
             <p class="price">&#8377;3799<span>the pair</span></p>
             <p class="sizes">Sizes: UK 5.5, 6, 7, 7.5, 8.5, 9 and 10</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="nike-mercurial-superfly-11-elite-cr7-gold" aria-label="Choose a size for Nike Mercurial Superfly 11 Elite CR7, gold"><option value="">Choose a size</option><option value="UK 5.5">UK 5.5</option><option value="UK 6">UK 6</option><option value="UK 7">UK 7</option><option value="UK 7.5">UK 7.5</option><option value="UK 8.5">UK 8.5</option><option value="UK 9">UK 9</option><option value="UK 10">UK 10</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="nike-mercurial-superfly-11-elite-cr7-gold">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -945,6 +960,7 @@
             <p>Grey Predator Elite with the fold-over knit collar and the rubber strike zones on the upper, firm-ground studs. Master copy, premium grade A.</p>
             <p class="price">&#8377;3999<span>the pair</span></p>
             <p class="sizes">Sizes: UK 6, 6.5, 7.5, 8, 9, 9.5 and 10.5</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="adidas-predator-elite-foldover-grey-fg" aria-label="Choose a size for Adidas Predator Elite Foldover, grey"><option value="">Choose a size</option><option value="UK 6">UK 6</option><option value="UK 6.5">UK 6.5</option><option value="UK 7.5">UK 7.5</option><option value="UK 8">UK 8</option><option value="UK 9">UK 9</option><option value="UK 9.5">UK 9.5</option><option value="UK 10.5">UK 10.5</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="adidas-predator-elite-foldover-grey-fg">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -957,6 +973,7 @@
             <p>Baby pink upper fading to white at the toe, silver swoosh, firm-ground studs. Master copy, premium grade A.</p>
             <p class="price">&#8377;3799<span>the pair</span></p>
             <p class="sizes">Sizes: UK 5.5, 6, 7 and 7.5</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="nike-mercurial-vapor-17-elite-baby-pink-fg" aria-label="Choose a size for Nike Mercurial Vapor 17 Elite, baby pink"><option value="">Choose a size</option><option value="UK 5.5">UK 5.5</option><option value="UK 6">UK 6</option><option value="UK 7">UK 7</option><option value="UK 7.5">UK 7.5</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="nike-mercurial-vapor-17-elite-baby-pink-fg">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -969,6 +986,7 @@
             <p>Red upper with black stripes and a yellow outline, firm-ground studs. Master copy, premium grade A.</p>
             <p class="price">&#8377;3199<span>the pair</span></p>
             <p class="sizes">Sizes: UK 4.5, 6, 6.5, 7.5, 8 and 9</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="adidas-f50-hyperfast-elite-red-fg" aria-label="Choose a size for Adidas F50 Hyperfast Elite, red"><option value="">Choose a size</option><option value="UK 4.5">UK 4.5</option><option value="UK 6">UK 6</option><option value="UK 6.5">UK 6.5</option><option value="UK 7.5">UK 7.5</option><option value="UK 8">UK 8</option><option value="UK 9">UK 9</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="adidas-f50-hyperfast-elite-red-fg">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -981,6 +999,7 @@
             <p>Navy upper with the white strike pattern and an orange heel, firm-ground studs. Master copy, premium grade A.</p>
             <p class="price">&#8377;3599<span>the pair</span></p>
             <p class="sizes">Sizes: UK 4.5, 5, 6, 6.5, 7.5, 8 and 9</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="adidas-predator-elite-27-navy-fg" aria-label="Choose a size for Adidas Predator Elite 27, navy"><option value="">Choose a size</option><option value="UK 4.5">UK 4.5</option><option value="UK 5">UK 5</option><option value="UK 6">UK 6</option><option value="UK 6.5">UK 6.5</option><option value="UK 7.5">UK 7.5</option><option value="UK 8">UK 8</option><option value="UK 9">UK 9</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="adidas-predator-elite-27-navy-fg">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -993,6 +1012,7 @@
             <p>White upper with an orange swoosh and a turf sole for artificial grass and 3G. Master copy, premium grade A.</p>
             <p class="price">&#8377;3599<span>the pair</span></p>
             <p class="sizes">Sizes: UK 5.5, 6, 7, 7.5, 8.5 and 9</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="nike-mercurial-vapor-17-elite-white-orange-turf" aria-label="Choose a size for Nike Mercurial Vapor 17 Elite, white and orange"><option value="">Choose a size</option><option value="UK 5.5">UK 5.5</option><option value="UK 6">UK 6</option><option value="UK 7">UK 7</option><option value="UK 7.5">UK 7.5</option><option value="UK 8.5">UK 8.5</option><option value="UK 9">UK 9</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="nike-mercurial-vapor-17-elite-white-orange-turf">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1028,6 +1048,7 @@
             <p>Yellow with coral accents and a studded sole. Sold as a pair.</p>
             <p class="price">&#8377;5000<span>the pair</span></p>
             <p class="sizes">Sizes: UK 7.5 and 8.5</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="nike-air-zoom-mercurial-boots-yellow" aria-label="Choose a size for Nike Air Zoom Mercurial boots, yellow"><option value="">Choose a size</option><option value="UK 7.5">UK 7.5</option><option value="UK 8.5">UK 8.5</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="nike-air-zoom-mercurial-boots-yellow">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1045,6 +1066,7 @@
             <p>Yellow with orange detailing, FG studs and laces. Sold as a pair.</p>
             <p class="price">&#8377;2499 <s class="mrp">&#8377;2999</s><span>the pair</span></p>
             <p class="sizes">Sizes: UK 6.5, 7, 7.5, 8, 8.5, 9</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="adidas-f50-hyperfast-yellow-fg" aria-label="Choose a size for Adidas F50 Hyperfast boots, yellow"><option value="">Choose a size</option><option value="UK 6.5">UK 6.5</option><option value="UK 7">UK 7</option><option value="UK 7.5">UK 7.5</option><option value="UK 8">UK 8</option><option value="UK 8.5">UK 8.5</option><option value="UK 9">UK 9</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="adidas-f50-hyperfast-yellow-fg">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1062,6 +1084,7 @@
             <p>Volt green with a black swoosh and a white sole, FG studs. Sold as a pair.</p>
             <p class="price">&#8377;2499 <s class="mrp">&#8377;2999</s><span>the pair</span></p>
             <p class="sizes">Sizes: UK 6, 6.5, 7, 7.5, 8, 8.5</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="nike-mercurial-vapor-17-green-fg" aria-label="Choose a size for Nike Mercurial Vapor 17 boots, volt green"><option value="">Choose a size</option><option value="UK 6">UK 6</option><option value="UK 6.5">UK 6.5</option><option value="UK 7">UK 7</option><option value="UK 7.5">UK 7.5</option><option value="UK 8">UK 8</option><option value="UK 8.5">UK 8.5</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="nike-mercurial-vapor-17-green-fg">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1095,6 +1118,7 @@
             <p>Red and black striped home shirt with the Puma and Emirates marks, sold with the matching shorts. Fan version, premium grade A.</p>
             <p class="price">&#8377;1249<span>the set</span></p>
             <p class="sizes">Sizes: S, M, L, XL and XXL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="ac-milan-2026-27-home-kit" aria-label="Choose a size for AC Milan 2026/27 home kit"><option value="">Choose a size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="ac-milan-2026-27-home-kit">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1107,6 +1131,7 @@
             <p>Blue and red striped home shirt with the Spotify front, sold with the matching shorts. Fan version, premium grade A.</p>
             <p class="price">&#8377;899<span>the set</span></p>
             <p class="sizes">Sizes: S, M, L and XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="barcelona-2026-27-home-kit" aria-label="Choose a size for Barcelona 2026/27 home kit"><option value="">Choose a size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="barcelona-2026-27-home-kit">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1119,6 +1144,7 @@
             <p>Red and white home shirt with the Emirates front and the cannon crest, long sleeve, sold with the matching shorts. Fan version, premium grade A.</p>
             <p class="price">&#8377;1049<span>the set</span></p>
             <p class="sizes">Sizes: S, M, L and XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="arsenal-2026-27-home-kit" aria-label="Choose a size for Arsenal 2026/27 home kit"><option value="">Choose a size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="arsenal-2026-27-home-kit">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1131,6 +1157,7 @@
             <p>Retro Milan home shirt from the 1998/99 season with the Opel sponsor and the scudetto shield on the chest. Fan version, premium grade A.</p>
             <p class="price">&#8377;1599<span>each</span></p>
             <p class="sizes">Sizes: S, M, L and XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="ac-milan-1998-99-retro-home-shirt" aria-label="Choose a size for AC Milan 1998/99 retro home shirt"><option value="">Choose a size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="ac-milan-1998-99-retro-home-shirt">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1174,6 +1201,7 @@
             <p>White home kit, long sleeve top with the matching shorts. Sold as a set.</p>
             <p class="price">&#8377;1149 <s class="mrp">&#8377;1299</s><span>the set</span></p>
             <p class="sizes">Sizes: S, M, L, XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="madrid-2026-27-home-kit" aria-label="Choose a size for Madrid 2026/27 home kit"><option value="">Choose a size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="madrid-2026-27-home-kit">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1191,6 +1219,7 @@
             <p>White 3rd kit, long sleeve top with black shorts. Sold as a set.</p>
             <p class="price">&#8377;1149 <s class="mrp">&#8377;1299</s><span>the set</span></p>
             <p class="sizes">Sizes: S, M, L, XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="manchester-united-2026-27-3rd-kit" aria-label="Choose a size for Manchester United 2026/27 3rd kit"><option value="">Choose a size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="manchester-united-2026-27-3rd-kit">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1207,6 +1236,7 @@
             <p>Red home jersey with the matching shorts, fan version. Sold as a set.</p>
             <p class="price">&#8377;938<span>the set</span></p>
             <p class="sizes">Sizes: S, M, L, XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="liverpool-2025-26-home-set" aria-label="Choose a size for Liverpool 2025/26 home set"><option value="">Choose a size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="liverpool-2025-26-home-set">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1221,6 +1251,7 @@
             <p>Black windbreaker with a red chest stripe and the United crest, full zip with a stand collar. Fan version, premium grade A.</p>
             <p class="price">&#8377;2499<span>the jacket</span></p>
             <p class="sizes">Sizes: S and M</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="manchester-united-black-red-windbreaker" aria-label="Choose a size for Manchester United black and red windbreaker"><option value="">Choose a size</option><option value="S">S</option><option value="M">M</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="manchester-united-black-red-windbreaker">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1233,6 +1264,7 @@
             <p>Red retro track jacket with navy collar and cuffs, the trefoil logo and the Arsenal crest. Fan version, premium grade A.</p>
             <p class="price">&#8377;2499<span>the jacket</span></p>
             <p class="sizes">Sizes: S, L, XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="arsenal-fc-retro-trefoil-jacket" aria-label="Choose a size for Arsenal FC retro trefoil jacket"><option value="">Choose a size</option><option value="S">S</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="arsenal-fc-retro-trefoil-jacket">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1250,6 +1282,7 @@
             <p>Black, pink and white windbreaker with the PSG crest.</p>
             <p class="price">&#8377;2499 <s class="mrp">&#8377;2999</s><span>the jacket</span></p>
             <p class="sizes">Sizes: L, XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="psg-black-pink-windbreaker" aria-label="Choose a size for PSG black and pink windbreaker"><option value="">Choose a size</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="psg-black-pink-windbreaker">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1262,6 +1295,7 @@
             <p>Off-white windbreaker with navy shoulder panels and the red, yellow and blue striped collar, cuffs and hem. Barcelona crest on the left chest, red swoosh on the right, full zip with a stand collar.</p>
             <p class="price">&#8377;2499 <s class="mrp">&#8377;2999</s><span>the jacket</span></p>
             <p class="sizes">Sizes: S, M, L, XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="barcelona-white-windbreaker" aria-label="Choose a size for Barcelona white windbreaker"><option value="">Choose a size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="barcelona-white-windbreaker">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1274,6 +1308,7 @@
             <p>Retro Manchester United windbreaker in red with the old AIG sponsor look, crest on the chest and a full zip.</p>
             <p class="price">&#8377;2499 <s class="mrp">&#8377;2999</s><span>the jacket</span></p>
             <p class="sizes">Sizes: S, M, L</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="retro-style-aig-manchester-united-red-windbreaker-jacket-s" aria-label="Choose a size for Manchester United AIG retro red windbreaker"><option value="">Choose a size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="retro-style-aig-manchester-united-red-windbreaker-jacket-s">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1286,6 +1321,7 @@
             <p>Manchester United retro windbreaker in red with the vintage crest and a full zip. A terrace classic.</p>
             <p class="price">&#8377;2499 <s class="mrp">&#8377;2999</s><span>the jacket</span></p>
             <p class="sizes">Sizes: S, M, L, XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="retro-style-manchester-united-red-windbreaker-jacket-s" aria-label="Choose a size for Manchester United vintage-crest retro red windbreaker"><option value="">Choose a size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="retro-style-manchester-united-red-windbreaker-jacket-s">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1324,6 +1360,7 @@
             <p>Navy Portugal training top with the crest, with the matching track pant. Sold as a set. Fan version, premium grade A.</p>
             <p class="price">&#8377;2399<span>the set</span></p>
             <p class="sizes">Sizes: M, L, XL and XXL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="portugal-navy-training-suit" aria-label="Choose a size for Portugal training suit, navy"><option value="">Choose a size</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="portugal-navy-training-suit">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1336,6 +1373,7 @@
             <p>Red half-zip training top with the LFC crest and AXA, with black track pants. Sold as a set. Fan version, premium grade A.</p>
             <p class="price">&#8377;2399<span>the set</span></p>
             <p class="sizes">Sizes: M, L, XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="liverpool-fc-training-suit-red-black" aria-label="Choose a size for Liverpool FC training suit, red and black"><option value="">Choose a size</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="liverpool-fc-training-suit-red-black">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1348,6 +1386,7 @@
             <p>Madrid training suit in blue: full-zip jacket with the crest on the chest and matching trousers. Sold as a set.</p>
             <p class="price">&#8377;2599 <s class="mrp">&#8377;2999</s><span>the set</span></p>
             <p class="sizes">Sizes: S, M, L, XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="madrid-blue-colour-training-suit-s" aria-label="Choose a size for Madrid blue training suit"><option value="">Choose a size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="madrid-blue-colour-training-suit-s">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1360,6 +1399,7 @@
             <p>Portugal training suit in black with the national crest on the chest. Jacket and trousers, sold as a set.</p>
             <p class="price">&#8377;2599 <s class="mrp">&#8377;2999</s><span>the set</span></p>
             <p class="sizes">Sizes: M, L, XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="portugal-national-team-black-colour-training-suit-m" aria-label="Choose a size for Portugal black training suit"><option value="">Choose a size</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="portugal-national-team-black-colour-training-suit-m">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1372,6 +1412,7 @@
             <p>Madrid training suit in white and blue, crest on the chest, full-zip jacket with matching trousers.</p>
             <p class="price">&#8377;2599 <s class="mrp">&#8377;2999</s><span>the set</span></p>
             <p class="sizes">Sizes: S, M, L, XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="madrid-white-and-blue-colour-training-suit-s" aria-label="Choose a size for Madrid white and blue training suit"><option value="">Choose a size</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="madrid-white-and-blue-colour-training-suit-s">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1384,6 +1425,7 @@
             <p>Liverpool training suit in green and black, crest on the chest, jacket and trousers as a set.</p>
             <p class="price">&#8377;2599 <s class="mrp">&#8377;2999</s><span>the set</span></p>
             <p class="sizes">Sizes: M, L, XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="liverpool-fc-green-black-colour-training-suit-m" aria-label="Choose a size for Liverpool green and black training suit"><option value="">Choose a size</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="liverpool-fc-green-black-colour-training-suit-m">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1420,6 +1462,7 @@
             <p>Manchester City training suit in black, crest on the chest, jacket and trousers as a set.</p>
             <p class="price">&#8377;2599 <s class="mrp">&#8377;2999</s><span>the set</span></p>
             <p class="sizes">Sizes: M, L, XL, XXL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="manchester-city-black-colour-training-suit" aria-label="Choose a size for Manchester City black training suit"><option value="">Choose a size</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="manchester-city-black-colour-training-suit">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1444,6 +1487,7 @@
             <p>Madrid training suit in navy, crest on the chest, jacket and trousers as a set.</p>
             <p class="price">&#8377;2599 <s class="mrp">&#8377;2999</s><span>the set</span></p>
             <p class="sizes">Sizes: M, XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="madrid-navy-blue-colour-training-suit-m" aria-label="Choose a size for Madrid navy training suit"><option value="">Choose a size</option><option value="M">M</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="madrid-navy-blue-colour-training-suit-m">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1468,6 +1512,7 @@
             <p>Arsenal 2025 training suit in red and navy, crest on the chest, jacket and trousers as a set.</p>
             <p class="price">&#8377;2599 <s class="mrp">&#8377;2999</s><span>the set</span></p>
             <p class="sizes">Sizes: M, L, XL</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="arsenal-fc-2025-red-and-navy-blue-colour-training-suit-set-m" aria-label="Choose a size for Arsenal 2025 red and navy training suit"><option value="">Choose a size</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="arsenal-fc-2025-red-and-navy-blue-colour-training-suit-set-m">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1482,6 +1527,7 @@
             <p>Neon green Predator GK gloves with black latex palms and wrap-around wrist straps. Master copy, premium grade A.</p>
             <p class="price">&#8377;2199<span>the pair</span></p>
             <p class="sizes">Sizes: Size 8 and 9</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="adidas-predator-goalkeeper-gloves-green" aria-label="Choose a size for Adidas Predator goalkeeper gloves, green"><option value="">Choose a size</option><option value="Size 8">Size 8</option><option value="Size 9">Size 9</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="adidas-predator-goalkeeper-gloves-green">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1523,6 +1569,7 @@
             <p>Pink match gloves with a black latex palm and a wrap-around wrist strap. Sold as a pair.</p>
             <p class="price">&#8377;2799<span>the pair</span></p>
             <p class="sizes">Sizes: Size 8 and 9</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="vapor-grip-3-goalkeeper-gloves-pink" aria-label="Choose a size for Nike Vapor Grip 3 goalkeeper gloves, pink"><option value="">Choose a size</option><option value="Size 8">Size 8</option><option value="Size 9">Size 9</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="vapor-grip-3-goalkeeper-gloves-pink">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1689,6 +1736,7 @@
             <p>Black textured windbreaker with purple side panels, the Kobe Bryant logo on the right chest and the Barcelona crest on the left, full zip with a collar.</p>
             <p class="price">&#8377;2499 <s class="mrp">&#8377;2999</s><span>the jacket</span></p>
             <p class="sizes">Sizes: M, L</p>
+            <label class="size-pick"><span>Size</span><select data-size-pick="barcelona-kobe-bryant-black-purple-windbreaker" aria-label="Choose a size for Barcelona x Kobe Bryant black purple windbreaker"><option value="">Choose a size</option><option value="M">M</option><option value="L">L</option></select></label>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="barcelona-kobe-bryant-black-purple-windbreaker">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1847,6 +1895,7 @@
         <p class="cart__note">The total below is the item total only. Delivery is free in Varanasi (221005) and a flat ₹150 anywhere else in India, added before you pay.</p>
         <button class="btn btn--primary cart__buy" type="button" data-checkout>Checkout</button>
         <a class="cart__alt" data-cart-wa target="_blank" rel="noopener">Or send the order on WhatsApp</a>
+        <button class="copy-upi" type="button" data-copy-upi><span data-copy-upi-label>Copy UPI ID</span></button>
       </div>
     </div>
 
@@ -1870,6 +1919,7 @@
             <div class="pay__qr" data-pay-qr>UPI QR placeholder</div>
             <div class="pay__meta">
               <span class="pay__id pay__id--off" data-pay-id>UPI ID to be added</span>
+              <button class="copy-upi" type="button" data-copy-upi><span data-copy-upi-label>Copy UPI ID</span></button>
               <p class="cart__note">Scan the QR in any UPI app, or tap the UPI button on your phone.</p>
             </div>
           </div>
@@ -2376,7 +2426,11 @@
     return list.filter(function (r) {
       return r && typeof r.id === "string" && byId[r.id] && r.qty > 0;
     }).map(function (r) {
-      return { id: r.id, qty: Math.min(99, Math.max(1, r.qty | 0)) };
+      return {
+        id: r.id,
+        size: typeof r.size === "string" ? r.size.slice(0, 24) : "",
+        qty: Math.min(99, Math.max(1, r.qty | 0))
+      };
     });
   }
   function write(list) {
@@ -2435,7 +2489,7 @@
     list.forEach(function (r) {
       var p = byId[r.id];
       if (!p) return;
-      lines.push(r.qty + " x " + p.name + sizeBit(p) + " - " + inr(p.price) + unitOf(p));
+      lines.push(r.qty + " x " + p.name + (r.size ? " (" + r.size + ")" : sizeBit(p)) + " - " + inr(p.price) + unitOf(p));
     });
     lines.push("");
     lines.push("Item total: " + inr(t.money));
@@ -2611,7 +2665,8 @@
       nm.textContent = p.name;
       var meta = document.createElement("div");
       meta.className = "ci__meta";
-      meta.textContent = (p.size ? "Size " + p.size + " · " : "") + inr(p.price) + unitOf(p);
+      var lineSize = r.size || (/one size/i.test(p.size || "") ? "" : p.size || "");
+      meta.textContent = (lineSize ? lineSize + " · " : "") + inr(p.price) + unitOf(p);
       main.appendChild(nm); main.appendChild(meta);
 
       var right = document.createElement("div");
@@ -2623,16 +2678,16 @@
       var qty = document.createElement("div");
       qty.className = "qty";
       var minus = document.createElement("button");
-      minus.type = "button"; minus.setAttribute("data-step", "-1"); minus.setAttribute("data-id", r.id);
+      minus.type = "button"; minus.setAttribute("data-step", "-1"); minus.setAttribute("data-id", keyOf(r));
       minus.setAttribute("aria-label", "One less " + p.name); minus.textContent = "\u2212";
       var num = document.createElement("span"); num.textContent = String(r.qty);
       var plus = document.createElement("button");
-      plus.type = "button"; plus.setAttribute("data-step", "1"); plus.setAttribute("data-id", r.id);
+      plus.type = "button"; plus.setAttribute("data-step", "1"); plus.setAttribute("data-id", keyOf(r));
       plus.setAttribute("aria-label", "One more " + p.name); plus.textContent = "+";
       qty.appendChild(minus); qty.appendChild(num); qty.appendChild(plus);
 
       var rm = document.createElement("button");
-      rm.type = "button"; rm.className = "ci__rm"; rm.setAttribute("data-remove", r.id);
+      rm.type = "button"; rm.className = "ci__rm"; rm.setAttribute("data-remove", keyOf(r));
       rm.textContent = "Remove";
 
       right.appendChild(price); right.appendChild(qty); right.appendChild(rm);
@@ -2669,7 +2724,7 @@
           var row = document.createElement("div");
           row.className = "co__row";
           var nm = document.createElement("span");
-          nm.textContent = p.name + sizeBit(p);
+          nm.textContent = p.name + (r.size ? " (" + r.size + ")" : sizeBit(p));
           var q = document.createElement("span");
           q.className = "co__q";
           q.textContent = "\u00d7 " + r.qty;
@@ -2738,19 +2793,60 @@
     }
   }
 
-  function add(id, delta) {
+  /* One cart line per product AND size, so a UK 7 and a UK 8 of the same
+     boot stay apart. The line key is "product-id|size". */
+  function keyOf(r) { return r.id + "|" + (r.size || ""); }
+  function add(id, delta, size) {
+    size = size || "";
+    var k = id + "|" + size;
     var list = read(), hit = null;
-    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { hit = list[i]; break; } }
+    for (var i = 0; i < list.length; i++) { if (keyOf(list[i]) === k) { hit = list[i]; break; } }
     if (hit) {
       hit.qty = Math.min(99, hit.qty + delta);
-      if (hit.qty <= 0) list = list.filter(function (r) { return r.id !== id; });
+      if (hit.qty <= 0) list = list.filter(function (r) { return keyOf(r) !== k; });
     } else if (delta > 0) {
-      list.push({ id: id, qty: 1 });
+      list.push({ id: id, size: size, qty: 1 });
     }
     write(list); render();
   }
-  function remove(id) {
-    write(read().filter(function (r) { return r.id !== id; })); render();
+  function addKey(key, delta) {
+    var parts = String(key).split("|");
+    add(parts[0], delta, parts[1] || "");
+  }
+  function remove(key) {
+    write(read().filter(function (r) { return keyOf(r) !== String(key); })); render();
+  }
+
+  function copyUpi(btn) {
+    var idTxt = (UPI && UPI.id) ? String(UPI.id) : "";
+    var labelEl = btn.querySelector("[data-copy-upi-label]") || btn;
+    if (!idTxt) return;
+    var was = labelEl.textContent;
+    function done(ok) {
+      labelEl.textContent = ok ? "Copied " + idTxt : "Copy failed, tap and hold";
+      btn.setAttribute("data-copied", ok ? "true" : "false");
+      window.setTimeout(function () { labelEl.textContent = was; btn.removeAttribute("data-copied"); }, 2000);
+    }
+    function legacy() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = idTxt;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, idTxt.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(idTxt).then(function () { done(true); }, function () { done(legacy()); });
+    } else {
+      done(legacy());
+    }
   }
 
   function open() {
@@ -2772,7 +2868,18 @@
     var t = ev.target;
     var addBtn = t.closest ? t.closest("[data-add]") : null;
     if (addBtn) {
-      add(addBtn.getAttribute("data-add"), 1);
+      var cardEl = addBtn.closest ? addBtn.closest(".card") : null;
+      var pick = cardEl ? cardEl.querySelector("[data-size-pick]") : null;
+      if (pick && !pick.value) {
+        pick.classList.add("is-needed");
+        var nudge = addBtn.getAttribute("data-label") || addBtn.textContent;
+        addBtn.setAttribute("data-label", nudge);
+        addBtn.textContent = "Pick a size";
+        window.setTimeout(function () { addBtn.textContent = nudge; pick.classList.remove("is-needed"); }, 1400);
+        try { pick.focus({ preventScroll: false }); } catch (e) { pick.focus(); }
+        return;
+      }
+      add(addBtn.getAttribute("data-add"), 1, pick ? pick.value : "");
       addBtn.setAttribute("data-done", "true");
       var label = addBtn.getAttribute("data-label") || addBtn.textContent;
       addBtn.setAttribute("data-label", label);
@@ -2782,7 +2889,9 @@
       return;
     }
     var step = t.closest ? t.closest("[data-step]") : null;
-    if (step) { add(step.getAttribute("data-id"), parseInt(step.getAttribute("data-step"), 10)); return; }
+    if (step) { addKey(step.getAttribute("data-id"), parseInt(step.getAttribute("data-step"), 10)); return; }
+    var copyBtn = t.closest ? t.closest("[data-copy-upi]") : null;
+    if (copyBtn) { copyUpi(copyBtn); return; }
     var rm = t.closest ? t.closest("[data-remove]") : null;
     if (rm) { remove(rm.getAttribute("data-remove")); return; }
 
