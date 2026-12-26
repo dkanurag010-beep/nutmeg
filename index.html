@@ -733,6 +733,65 @@
 .cat-block[hidden]{display:none}
 
 .btn--add{background:linear-gradient(135deg,#ffb877,var(--saffron-deep));color:#20120a;border-color:transparent;font-weight:700}
+
+/* ---------- glass refresh ---------- */
+/* ambient glow blobs: painted with gradients, not blur filters, so scroll stays cheap */
+.bg::before,.bg::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.bg::before{width:min(70vw,760px);aspect-ratio:1;left:-12vw;top:6vh;
+  background:radial-gradient(circle at 50% 50%, rgba(255,122,26,.26), rgba(255,122,26,0) 62%)}
+.bg::after{width:min(80vw,900px);aspect-ratio:1;right:-18vw;top:46vh;
+  background:radial-gradient(circle at 50% 50%, rgba(64,190,150,.20), rgba(64,190,150,0) 64%)}
+
+/* frosted cards: photos stay sharp, only the card surface is glass */
+.card--product{
+  background:linear-gradient(158deg, rgba(24,58,44,.62), rgba(6,26,19,.78) 62%);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 18px 44px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.card--product .card__body{
+  background:linear-gradient(180deg, rgba(4,18,12,.62), rgba(4,18,12,.9));
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.card--product .price{text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.card--product .card__photo-note,.card--product .sizes{color:#cfd9d0}
+
+/* the image itself is never blurred or filtered */
+.card--product .shot img{filter:none;backdrop-filter:none}
+
+/* glass badges */
+.badge{background:rgba(4,18,12,.62);border-color:rgba(255,255,255,.28);
+  -webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%)}
+
+/* sticky glass header, a touch lighter than before */
+.site-header{background:rgba(4,18,12,.42);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+.site-header.is-stuck{background:rgba(4,18,12,.62);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+/* glass on the cart and checkout panels */
+.cart,.co{background:linear-gradient(180deg, rgba(12,38,28,.72), rgba(4,18,12,.92));
+  -webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+
+/* sheen layer, only driven where a real pointer exists */
+.card--product::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%), rgba(255,255,255,.12), rgba(255,255,255,0) 62%);
+  opacity:0;transition:opacity .25s ease;z-index:3
+}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .card--product{transition:transform .28s cubic-bezier(.22,.61,.36,1), box-shadow .28s ease}
+  .card--product:hover{transform:translateY(-5px);
+    box-shadow:0 26px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+  .card--product:hover::after{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .card--product::after{display:none}
+  .card--product:hover{transform:none}
+}
+@media (max-width:640px){
+  .card--product{box-shadow:0 12px 28px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.1)}
+}
 </style>
 
 <style>
@@ -2787,6 +2846,30 @@
     saleOnly.addEventListener(ev, apply);
   });
   apply();
+})();
+</script>
+
+<script>
+(function(){
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!fine || calm) return;
+  var cards = [].slice.call(document.querySelectorAll('.card--product'));
+  var raf = 0, last = null;
+  cards.forEach(function(card){
+    card.addEventListener('pointermove', function(e){
+      last = {card: card, x: e.clientX, y: e.clientY};
+      if(raf) return;
+      raf = requestAnimationFrame(function(){
+        raf = 0;
+        if(!last) return;
+        var r = last.card.getBoundingClientRect();
+        last.card.style.setProperty('--mx', (last.x - r.left) + 'px');
+        last.card.style.setProperty('--my', (last.y - r.top) + 'px');
+        last = null;
+      });
+    }, {passive:true});
+  });
 })();
 </script>
 </body>
