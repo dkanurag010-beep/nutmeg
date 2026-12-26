@@ -2875,5 +2875,27 @@
   });
 })();
 </script>
+
+<script>
+(function(){
+  var cards = [].slice.call(document.querySelectorAll('.card--product'));
+  var total = cards.length;
+  if(!total) return;
+  document.querySelectorAll('.cat-block').forEach(function(block){
+    var id = block.id;
+    var n = block.querySelectorAll('.card--product').length;
+    var count = block.querySelector('.cat-count');
+    if(count) count.textContent = n;
+    var pill = document.querySelector('.cat-nav a[href="#' + id + '"] span');
+    if(pill) pill.textContent = n;
+  });
+  var trust = document.querySelector('.hero__trust');
+  if(trust) trust.innerHTML = trust.innerHTML.replace(/^\d+ products in stock/, total + ' products in stock');
+  var note = document.querySelector('.shop-note');
+  if(note) note.innerHTML = note.innerHTML.replace(/^\d+ products live/, total + ' products live');
+  var shown = document.querySelector('[data-shop-count]');
+  if(shown) shown.textContent = total + ' pieces shown';
+})();
+</script>
 </body>
 </html>
