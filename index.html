@@ -159,6 +159,8 @@
   }
   .header-cta:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(255,122,26,.42)}
   @media (min-width:820px){ .header-cta{margin-left:0} }
+  /* one orange CTA at a time on a phone: the header keeps only Cart */
+  @media (max-width:759px){ .header-cta{display:none} }
 
   /* ---------- hero ---------- */
   .hero{
@@ -460,10 +462,12 @@
   }
   .mobile-bar span{font-size:.82rem;font-weight:600;flex:1;line-height:1.25}
   .mobile-bar a{
-    text-decoration:none;background:linear-gradient(135deg,#ffb877,var(--saffron-deep));color:#20120a;font-weight:800;
-    padding:11px 17px;border-radius:999px;font-size:.88rem;white-space:nowrap;
-    box-shadow:0 10px 24px rgba(255,122,26,.34);
+    text-decoration:none;color:var(--bone);font-weight:700;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);
+    -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
+    padding:10px 15px;border-radius:999px;font-size:.86rem;white-space:nowrap;
   }
+  .mobile-bar a:hover{background:rgba(255,255,255,.18)}
   @media (min-width:760px){ .mobile-bar{display:none} }
 
 
@@ -826,6 +830,15 @@
 .copy-upi[data-copied="true"]{border-color:var(--saffron);color:var(--saffron)}
 .cart__foot .copy-upi{margin:10px auto 0}
 @media (max-width:640px){.size-pick select{font-size:.86rem;padding-top:.55rem;padding-bottom:.55rem}}
+</style>
+<style>
+/* --- micro-polish 26 Dec --- */
+section[id],.cat-block[id],footer[id]{scroll-margin-top:88px}
+@media (max-width:759px){section[id],.cat-block[id],footer[id]{scroll-margin-top:76px}}
+.colour-tag{display:inline-flex;align-items:center;gap:.35rem;margin:.35rem 0 0;font-size:.64rem;letter-spacing:.1em;
+  text-transform:uppercase;font-weight:800;color:var(--saffron);
+  background:rgba(255,161,74,.12);border:1px solid rgba(255,161,74,.42);border-radius:999px;padding:.24rem .6rem}
+.cart__alt + .cart__alt{margin-top:6px}
 </style>
 </head>
 <body>
@@ -1301,7 +1314,7 @@
           </div>
         </article><article class="card card--product" data-product="retro-style-aig-manchester-united-red-windbreaker-jacket-s" data-name="Manchester United AIG retro red windbreaker" data-price="2499" data-unit="the jacket" data-size="S, M, L">
           <div class="shot">
-            <img src="manchester-united-aig-retro-red-windbreaker.webp" alt="Manchester United AIG retro red windbreaker laid out on grass" width="440" height="516" loading="lazy">
+            <img src="manchester-united-aig-retro-red-windbreaker.webp" alt="Manchester United AIG retro red windbreaker with the old AIG sponsor look, laid out on grass" width="440" height="516" loading="lazy">
           </div>
           <div class="card__body">
             <h3>Manchester United AIG retro red windbreaker</h3>
@@ -1314,7 +1327,7 @@
           </div>
         </article><article class="card card--product" data-product="retro-style-manchester-united-red-windbreaker-jacket-s" data-name="Manchester United vintage-crest retro red windbreaker" data-price="2499" data-unit="the jacket" data-size="S, M, L, XL">
           <div class="shot">
-            <img src="manchester-united-retro-red-windbreaker.webp" alt="Manchester United retro red windbreaker laid out on grass" width="440" height="532" loading="lazy">
+            <img src="manchester-united-retro-red-windbreaker.webp" alt="Manchester United retro red windbreaker with the vintage crest on the chest, laid out on grass" width="440" height="532" loading="lazy">
           </div>
           <div class="card__body">
             <h3>Manchester United vintage-crest retro red windbreaker</h3>
@@ -1327,7 +1340,7 @@
           </div>
         </article><article class="card card--product" data-product="manchester-united-mix-colour-windbreaker-jacket" data-name="Manchester United mix colour windbreaker" data-price="2499" data-unit="the jacket" data-size="S">
           <div class="shot">
-            <img src="manchester-united-mix-colour-windbreaker.webp" alt="Manchester United mix colour windbreaker laid out on grass" width="440" height="484" loading="lazy">
+            <img src="manchester-united-mix-colour-windbreaker.webp" alt="Manchester United windbreaker in a mix of red, black and white, laid out on grass" width="440" height="484" loading="lazy">
           </div>
           <div class="card__body">
             <h3>Manchester United mix colour windbreaker</h3>
@@ -1705,6 +1718,7 @@
             <p>Medium shin guards with a hard shell and a padded back. One piece. Colour: whatever is in stock that week, so tell me your preference in the DM and I confirm it before you pay.</p>
             <p class="price">&#8377;549<span>one piece</span></p>
             <p class="sizes">Sizes: Medium</p>
+            <p class="colour-tag">Colour confirmed on DM</p>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="shin-guards-medium">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1754,6 +1768,7 @@
             <p>Grip socks with a rubber sole for grip inside the boot. One pair, one size. Colour: whatever is in stock that week, so tell me your preference in the DM and I confirm it before you pay.</p>
             <p class="price">&#8377;649<span>the pair</span></p>
             <p class="sizes">Size: one size</p>
+            <p class="colour-tag">Colour confirmed on DM</p>
             <div class="card__acts"><button class="btn btn--sm btn--primary btn--add" type="button" data-add="football-grip-socks-white">Add to cart</button><a class="btn btn--sm btn--ghost" href="#order">Order by DM</a></div>
             <p class="card__photo-note">Delivery: free in Varanasi · ₹150 rest of India &middot; <a href="#order">DM for more photos</a></p>
           </div>
@@ -1783,7 +1798,7 @@
         <li>
           <span class="step-n">Step 3</span>
           <h3>Pay the item total plus delivery by UPI</h3>
-          <p>Open the cart, check the item total, add the delivery charge you were quoted, then scan the QR in any UPI app or tap the pay button.</p>
+          <p>Open the cart and tap Checkout. It shows the UPI ID 7376200187@fam with a Copy UPI button and a QR you can scan, and the pay button opens your UPI app with the item total already in it. Pay the item total plus the delivery charge you were quoted.</p>
         </li>
         <li>
           <span class="step-n">Step 4</span>
@@ -1811,7 +1826,7 @@
         </div>
         <div>
           <h3>Damaged or wrong item</h3>
-          <p>Send a photo in the DM within 48 hours of delivery. You choose a replacement or a full refund of the item and the delivery charge.</p>
+          <p>Send a photo in the DM within 48 hours of delivery. You choose a replacement or a full refund. A refund returns the item price and the delivery charge you paid. A replacement is sent on the same delivery rule as the first parcel: free in Varanasi (221005) and a flat ₹150 anywhere else in India, and that is said in the DM before it ships.</p>
         </div>
         <div>
           <h3>How to start it</h3>
@@ -1896,6 +1911,7 @@
         <button class="btn btn--primary cart__buy" type="button" data-checkout>Checkout</button>
         <a class="cart__alt" data-cart-wa target="_blank" rel="noopener">Or send the order on WhatsApp</a>
         <button class="copy-upi" type="button" data-copy-upi><span data-copy-upi-label>Copy UPI ID</span></button>
+        <a class="cart__alt" href="#order" data-cart-close-link>Or just order by DM</a>
       </div>
     </div>
 
