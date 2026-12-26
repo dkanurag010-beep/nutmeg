@@ -759,8 +759,11 @@
 .card--product .shot img{filter:none;backdrop-filter:none}
 
 /* glass badges */
-.badge{background:rgba(4,18,12,.62);border-color:rgba(255,255,255,.28);
-  -webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%)}
+.badge:not(.badge--new):not(.badge--sale):not(.badge--premium){background:rgba(4,18,12,.62);border-color:rgba(255,255,255,.28)}
+.badge{-webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%);
+  box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.badge--new{background:var(--saffron);color:#20120a;border-color:transparent}
+.badge--sale{background:var(--bone);color:#0a2b1e;border-color:transparent}
 
 /* sticky glass header, a touch lighter than before */
 .site-header{background:rgba(4,18,12,.42);
